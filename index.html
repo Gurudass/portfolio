@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guru Das — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16233F;
+      --slate: #48566B;
+      --slate-light: #7C879A;
+      --paper: #F6F5F2;
+      --paper-raised: #FFFFFF;
+      --line: #DEDBD3;
+      --teal: #0D6E6E;
+      --teal-dark: #095151;
+      --gold: #B8863B;
+      --radius: 2px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Spectral', serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 245, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Spectral', serif;
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: .02em;
+    }
+
+    .logo span {
+      color: var(--teal);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 36px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .navlinks a {
+      position: relative;
+      padding: 4px 0;
+      transition: color .2s;
+    }
+
+    .navlinks a:hover {
+      color: var(--ink);
+    }
+
+    .navlinks a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--teal);
+      transition: width .25s;
+    }
+
+    .navlinks a:hover::after {
+      width: 100%;
+    }
+
+    .navcta {
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      padding: 9px 18px;
+      border-radius: var(--radius);
+      transition: background .2s, color .2s;
+    }
+
+    .navcta:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 25px 0 0px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, #DEDBD3 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 78%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent 78%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -160px;
+      right: -160px;
+      width: 480px;
+      height: 480px;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(13, 110, 110, 0.10), transparent 70%);
+    }
+
+    .hero .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.12;
+      letter-spacing: -.01em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .hero p.lead {
+      font-size: 17px;
+      color: var(--slate);
+      max-width: 480px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .btn {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .2s;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--slate-light);
+      flex-wrap: wrap;
+    }
+
+    .hero-meta div {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    /* signature diagram */
+    .stack-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .stack-card .cap {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--slate-light);
+      margin-bottom: 20px;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .flow-node {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 4px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13.5px;
+    }
+
+    .flow-node:last-child {
+      border-bottom: none;
+    }
+
+    .flow-node .idx {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--teal);
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .flow-node b {
+      font-weight: 600;
+    }
+
+    .flow-node span.detail {
+      color: var(--slate-light);
+      font-size: 12.5px;
+      display: block;
+      margin-top: 1px;
+    }
+
+    /* Section headers */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      font-size: 32px;
+    }
+
+    .sec-head p {
+      color: var(--slate-light);
+      font-size: 14px;
+      max-width: 340px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-grid p {
+      color: var(--slate);
+      margin-bottom: 20px;
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px -16px rgba(22, 35, 63, 0.25);
+      border-color: var(--teal);
+    }
+
+    .stat-card .num {
+      font-family: 'Spectral', serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--teal);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .lab {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .stat-card .desc {
+      font-size: 11.5px;
+      color: var(--slate-light);
+      line-height: 1.4;
+    }
+
+    /* Experience */
+    .timeline {
+      border-top: 1px solid var(--line);
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .job-side {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .job-side .date {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--teal);
+    }
+
+    .job-side .place {
+      font-size: 13.5px;
+      color: var(--slate-light);
+    }
+
+    .job h3 {
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+
+    .job ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .job li {
+      font-size: 14.5px;
+      color: var(--slate);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .job li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    /* Projects */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .proj {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 36px;
+    }
+
+    .more-projects-title {
+      font-family: 'Spectral', serif;
+      font-size: 26px;
+      color: var(--ink);
+      margin-top: 54px;
+      margin-bottom: 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .more-projects-title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--teal);
+      margin: 12px auto 0;
+    }
+
+    .projects-expanded-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    details.proj-accordion {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 36px;
+      transition: all .25s ease;
+    }
+
+    details.proj-accordion:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -16px rgba(22, 35, 63, 0.3);
+    }
+
+    details.proj-accordion summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Spectral', serif;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    details.proj-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.proj-accordion summary::after {
+      content: "＋";
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: var(--teal);
+      transition: transform .2s ease;
+    }
+
+    details.proj-accordion[open] summary::after {
+      content: "－";
+    }
+
+    details.proj-accordion[open] {
+      padding-bottom: 36px;
+    }
+
+    details.proj-accordion .accordion-content {
+      margin-top: 24px;
+      border-top: 1px dashed var(--line);
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 36px;
+    }
+
+    .proj-head .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 10px;
+    }
+
+    .proj-head h3 {
+      font-size: 21px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--teal-dark);
+      background: #EAF3F3;
+      padding: 4px 9px;
+      border-radius: var(--radius);
+    }
+
+    .proj-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proj-body li {
+      font-size: 14.5px;
+      color: var(--slate);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .proj-body li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .conf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--slate-light);
+      border: 1px solid var(--line);
+      padding: 4px 9px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+
+    .conf-badge svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .diagram-wrap {
+      grid-column: 1/-1;
+      border-top: 1px dashed var(--line);
+      margin-top: 6px;
+      padding-top: 26px;
+    }
+
+    .diagram-wrap .cap {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--slate-light);
+      margin-bottom: 16px;
+    }
+
+    .diagram-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Side project */
+    .side-proj {
+      background: var(--paper-raised);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .side-proj h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .side-proj p {
+      font-size: 14px;
+      color: var(--slate-light);
+      max-width: 480px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .skill-cat {
+      background: var(--paper-raised);
+      padding: 26px 22px;
+    }
+
+    .skill-cat h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--slate-light);
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .skill-cat ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-cat li {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* Achievements + education */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .card-sm {
+      border: 1px solid var(--line);
+      background: var(--paper-raised);
+      padding: 26px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .card-sm h4 {
+      font-size: 15.5px;
+      margin-bottom: 6px;
+    }
+
+    .card-sm p {
+      font-size: 13.5px;
+      color: var(--slate-light);
+    }
+
+    /* Contact / footer */
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 80px 0 40px;
+    }
+
+    footer .eyebrow {
+      color: #7FC3C3;
+    }
+
+    footer .eyebrow::before {
+      background: #7FC3C3;
+    }
+
+    footer h2 {
+      color: var(--paper);
+      font-size: 34px;
+      margin-bottom: 16px;
+    }
+
+    footer p.lead {
+      color: #B7BFCE;
+      max-width: 460px;
+      margin-bottom: 36px;
+      font-size: 15.5px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .contact-links a {
+      border: 1px solid #364360;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all .2s;
+    }
+
+    .contact-links a:hover {
+      background: #1E2D4E;
+      border-color: #5B6C8C;
+    }
+
+    .foot-bottom {
+      border-top: 1px solid #2A3654;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #6E7A93;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media(max-width:860px) {
+
+      .hero-grid,
+      .about-grid,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .job {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .proj {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--paper-raised);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 32px 20px;
+      }
+
+      .navlinks.open {
+        display: flex;
+      }
+
+      .navlinks a {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .navlinks a:last-child {
+        border-bottom: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+
+    /* Motion */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity .7s ease, transform .7s ease;
+      }
+
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-fade {
+        opacity: 0;
+        animation: heroFadeUp .7s ease forwards;
+      }
+
+      @keyframes heroFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .flow-node {
+        opacity: 0;
+        animation: nodeIn .5s ease forwards;
+      }
+    }
+
+    @keyframes nodeIn {
+      from {
+        opacity: 0;
+        transform: translateX(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    header.scrolled {
+      box-shadow: 0 1px 0 rgba(22, 35, 63, 0.05), 0 6px 18px -12px rgba(22, 35, 63, 0.15);
+    }
+
+    .proj,
+    details.proj-accordion,
+    .card-sm,
+    .skill-cat,
+    .job,
+    .side-proj,
+    .stack-card {
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .proj:hover,
+    details.proj-accordion:hover,
+    .card-sm:hover,
+    .side-proj:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -18px rgba(22, 35, 63, 0.28);
+      border-color: #C9C4B8;
+    }
+
+    .skill-cat {
+      position: relative;
+    }
+
+    .skill-cat:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -16px rgba(22, 35, 63, 0.3);
+      z-index: 2;
+    }
+
+    .job:hover {
+      transform: translateX(4px);
+    }
+
+    .job-side .date {
+      transition: color .25s ease;
+    }
+
+    .job:hover .job-side .date {
+      color: var(--gold);
+    }
+
+    .contact-links a {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      position: relative;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.08);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+
+    .btn-primary:hover::after {
+      transform: scaleX(1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Guru Das<span>.</span></div>
+      <div class="navlinks" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="navcta" href="mailto:gurudas99219@gmail.com">Get in touch</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow hero-fade" style="animation-delay:.05s;">Full-Stack Software Engineer · Bengaluru</div>
+        <h1 class="hero-fade" style="animation-delay:.15s;">Full-stack systems and <em>applied&nbsp;AI</em>, shipped to
+          production.</h1>
+        <p class="lead hero-fade" style="animation-delay:.28s;">3+ years building scalable Python backends, interactive
+          React frontends, and
+          LLM-powered applications for enterprise and government platforms — from architecture through deployment.</p>
+        <div class="hero-actions hero-fade" style="animation-delay:.4s;">
+          <a class="btn btn-primary" href="#projects">View projects →</a>
+          <a class="btn btn-outline" href="Guru_Das_Resume_AI_Python.pdf" download="Guru_Das_Resume_AI_Python.pdf" id="resumeBtn">Download résumé</a>
+        </div>
+        <div class="hero-meta hero-fade" style="animation-delay:.5s;">
+          <div><span class="dot"></span>Currently at Ikontel Solutions</div>
+          <div><span class="dot"></span>Leading a team of 12 engineers</div>
+          <div><span class="dot"></span>Open to new opportunities</div>
+        </div>
+      </div>
+      <div class="stack-card hero-fade" style="animation-delay:.3s;">
+        <div class="cap">Typical pipeline I build</div>
+        <div class="flow">
+          <div class="flow-node" style="animation-delay:.6s;"><span class="idx">01</span>
+            <div><b>Ingest</b><span class="detail">Audio / API / form data via FastAPI gateway</span></div>
+          </div>
+          <div class="flow-node" style="animation-delay:.72s;"><span class="idx">02</span>
+            <div><b>Process</b><span class="detail">Diarization, transcription, OCR, VAD</span></div>
+          </div>
+          <div class="flow-node" style="animation-delay:.84s;"><span class="idx">03</span>
+            <div><b>Reason</b><span class="detail">LLM routing, RAG retrieval, scoring</span></div>
+          </div>
+          <div class="flow-node" style="animation-delay:.96s;"><span class="idx">04</span>
+            <div><b>Secure</b><span class="detail">OAuth 2.0, AES-256, token refresh</span></div>
+          </div>
+          <div class="flow-node" style="animation-delay:1.08s;"><span class="idx">05</span>
+            <div><b>Serve</b><span class="detail">WebSockets, resilient fallback, low latency</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 style="font-size:28px;margin-bottom:22px;">I like owning problems end to end.</h2>
+        <p>I'm a full-stack software engineer based in Bengaluru with three-plus years of experience leading development
+          teams and
+          building systems that sit at the intersection of robust backend engineering, interactive user interfaces, and
+          applied AI — speech processing,
+          computer vision, and secure API design for real enterprise and government platforms.</p>
+        <p>Most of my work has involved taking a project from a client requirement document to a running production
+          service: architecture, implementation, and the operational details in between — things like GPU/CPU fallback
+          logic, token caching, and resilience against flaky upstream services.</p>
+        <p>I currently lead a cross-functional team of 12 junior developers at Ikontel Solutions, directing the full
+          development lifecycle across six-plus enterprise projects.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num">3+</div>
+          <div class="lab">Years Experience</div>
+          <div class="desc">Building scalable full-stack pipelines &amp; applied AI tools</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">12</div>
+          <div class="lab">Engineers Led</div>
+          <div class="desc">Directing agile delivery, sprints &amp; code quality control</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">6+</div>
+          <div class="lab">Enterprise Systems</div>
+          <div class="desc">Shipped for Tata, Aditya Birla, eMitra &amp; RBL Bank</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">60%</div>
+          <div class="lab">UX/Perf Boost</div>
+          <div class="desc">Micro-frontend optimization, low latency audio &amp; responsive UI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience"
+    style="background:var(--paper-raised);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <p>The roles and the responsibility that came with them.</p>
+      </div>
+      <div class="timeline">
+        <div class="job">
+          <div class="job-side">
+            <div class="date">Nov 2023 — Present</div>
+            <div class="place">Ikontel Solutions Pvt. Ltd.</div>
+          </div>
+          <div>
+            <h3>Software Engineer</h3>
+            <ul>
+              <li>Lead and mentor a cross-functional team of 12 junior developers using Agile/Scrum, streamlining sprint
+                planning and delivery cycles.</li>
+              <li>Direct the full software development lifecycle across 6+ enterprise projects — from client
+                requirements and architecture through deployment and maintenance.</li>
+              <li>Improved production performance across 20+ API endpoints by optimizing server-side response handling,
+                cutting unnecessary calls and speeding up response times.</li>
+              <li>Architected and deployed a micro-frontend implementation that reduced application bundle size by 60%,
+                accelerating page loads.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Selected projects</h2>
+        <p>A collection of enterprise systems, automated bots, and web platforms built and deployed in production.</p>
+      </div>
+      <div class="projects">
+        <!-- 1. AI QC -->
+        <div class="proj">
+          <div class="proj-head">
+            <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="10" width="16" height="10" rx="1" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>Confidential client project</div>
+            <div class="kicker">Enterprise · Debt Recovery Ops</div>
+            <h3>AI Call Quality &amp; Sentiment Analysis Platform (AI QC)</h3>
+            <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">Built for Tata Capital's debt
+              recovery call operations. Client code is not shareable — architecture summarized below.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PyAnnote</span>
+              <span class="tag">Whisper</span><span class="tag">Silero VAD</span><span class="tag">SQLite</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <ul>
+              <li>Built an end-to-end audio QC pipeline combining CUDA-accelerated speaker diarization, Whisper
+                transcription, and LLM-driven compliance and sentiment scoring.</li>
+              <li>Designed a gateway/microservice architecture isolating GPU-heavy diarization from the web-facing
+                FastAPI service, with automatic CPU fallback.</li>
+              <li>Built a multi-stage transcript-cleaning pipeline: phonetic correction, speaker-role classification,
+                and Hindi/English/Kannada language detection.</li>
+              <li>Implemented resilience logic — endpoint-down cooldowns — to prevent event-loop blocking when remote
+                services were unresponsive.</li>
+            </ul>
+          </div>
+          <div class="diagram-wrap">
+            <div class="cap">System architecture</div>
+            <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+              <defs>
+                <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                </marker>
+              </defs>
+              <!-- Call audio in -->
+              <rect x="10" y="80" width="120" height="56" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="70" y="103" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Call
+                Audio</text>
+              <text x="70" y="120" font-size="9.5" fill="#7C879A" text-anchor="middle">Recorded calls</text>
+
+              <line x1="130" y1="108" x2="178" y2="108" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow1)" />
+
+              <!-- FastAPI gateway -->
+              <rect x="180" y="60" width="150" height="96" rx="2" fill="#FFFFFF" stroke="#0D6E6E" stroke-width="1.4" />
+              <text x="255" y="88" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">FastAPI
+                Gateway</text>
+              <text x="255" y="105" font-size="9.5" fill="#7C879A" text-anchor="middle">Web-facing service</text>
+              <text x="255" y="120" font-size="9.5" fill="#7C879A" text-anchor="middle">Routes + queues jobs</text>
+              <text x="255" y="138" font-size="9.5" fill="#B8863B" text-anchor="middle">CPU fallback if GPU busy</text>
+
+              <line x1="330" y1="88" x2="378" y2="88" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow1)" />
+              <text x="354" y="80" font-size="8.5" fill="#7C879A" text-anchor="middle">GPU avail.</text>
+
+              <!-- GPU worker -->
+              <rect x="380" y="30" width="150" height="66" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+              <text x="455" y="55" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">GPU
+                Worker</text>
+              <text x="455" y="71" font-size="9.5" fill="#3E7A7A" text-anchor="middle">PyAnnote diarization</text>
+              <text x="455" y="85" font-size="9.5" fill="#3E7A7A" text-anchor="middle">CUDA-accelerated</text>
+
+              <line x1="330" y1="130" x2="378" y2="130" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow1)" />
+              <text x="354" y="122" font-size="8.5" fill="#7C879A" text-anchor="middle">fallback</text>
+
+              <!-- CPU worker -->
+              <rect x="380" y="112" width="150" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="455" y="134" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">CPU
+                Worker</text>
+              <text x="455" y="150" font-size="9.5" fill="#7C879A" text-anchor="middle">Silero VAD + Whisper</text>
+              <text x="455" y="163" font-size="9.5" fill="#7C879A" text-anchor="middle">Transcription</text>
+
+              <line x1="530" y1="63" x2="578" y2="90" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow1)" />
+              <line x1="530" y1="142" x2="578" y2="105" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow1)" />
+
+              <!-- Transcript cleaning -->
+              <rect x="580" y="70" width="150" height="70" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="655" y="94" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Transcript
+                Cleaning</text>
+              <text x="655" y="110" font-size="9.5" fill="#7C879A" text-anchor="middle">Phonetic correction</text>
+              <text x="655" y="123" font-size="9.5" fill="#7C879A" text-anchor="middle">Speaker roles · lang ID</text>
+
+              <line x1="730" y1="105" x2="778" y2="105" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow1)" />
+
+              <!-- LLM scoring -->
+              <rect x="780" y="70" width="110" height="70" rx="2" fill="#FFFFFF" stroke="#B8863B" stroke-width="1.4" />
+              <text x="835" y="94" font-size="11" fill="#8C6A2E" text-anchor="middle" font-weight="600">LLM
+                Scoring</text>
+              <text x="835" y="110" font-size="9.5" fill="#7C879A" text-anchor="middle">Compliance +</text>
+              <text x="835" y="123" font-size="9.5" fill="#7C879A" text-anchor="middle">sentiment</text>
+
+              <line x1="255" y1="60" x2="255" y2="185" stroke="#DEDBD3" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="255" y1="185" x2="835" y2="185" stroke="#DEDBD3" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="545" y="205" font-size="9" fill="#7C879A" text-anchor="middle">Endpoint-down cooldowns prevent
+                event-loop blocking across every stage</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. ADITYA BIRLA -->
+        <div class="proj">
+          <div class="proj-head">
+            <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="10" width="16" height="10" rx="1" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>Confidential client project</div>
+            <div class="kicker">Enterprise · FinTech &amp; Lending</div>
+            <h3>Unified Lending Lifecycle &amp; Debt Recovery Command Center</h3>
+            <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">Built for Aditya Birla Finance's
+              lending ops. Simulates a 360° view of loan customer management from leads through recovery. Client code is
+              confidential.</p>
+            <div class="tags">
+              <span class="tag">HTML5</span><span class="tag">ES6+ JavaScript</span><span class="tag">Tailwind CSS
+                v3</span>
+              <span class="tag">ApexCharts</span><span class="tag">WebSockets</span><span class="tag">MockStore
+                State</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <ul>
+              <li>Designed and built a 13-module dashboard system covering Login &amp; Auth (with simulated MFA),
+                Campaigns, Leads &amp; CRM, Onboarding, Loan Management, Collections, and Legal Warnings.</li>
+              <li>Orchestrated unified client-side state management via a central reactive store (`mockStore.js`),
+                syncing real-time collections and campaign metrics dynamically across panels.</li>
+              <li>Integrated an interactive AI Communication Lab simulator allowing real-time AI Voice Bot call
+                transcripts, user intent/sentiment meters, and custom WhatsApp message responses.</li>
+              <li>Connected a Field Agent Mobile App Simulator to demonstrate offline-first sync. Payments logged by
+                agents in the field update the supervisor dashboard in &lt;100ms.</li>
+            </ul>
+          </div>
+          <div class="diagram-wrap">
+            <div class="cap">System architecture</div>
+            <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+              <defs>
+                <marker id="arrowAB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                </marker>
+              </defs>
+              <!-- Core Lending / CRM DB -->
+              <rect x="10" y="80" width="130" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="75" y="105" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Core CRM /
+                DB</text>
+              <text x="75" y="122" font-size="9.5" fill="#7C879A" text-anchor="middle">Loan accounts</text>
+
+              <line x1="140" y1="110" x2="188" y2="110" stroke="#7C879A" stroke-width="1.2"
+                marker-end="url(#arrowAB)" />
+
+              <!-- Command Center Gateway -->
+              <rect x="190" y="50" width="170" height="120" rx="2" fill="#FFFFFF" stroke="#0D6E6E" stroke-width="1.4" />
+              <text x="275" y="78" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">Command
+                Center</text>
+              <text x="275" y="95" font-size="9.5" fill="#7C879A" text-anchor="middle">Central reactive store</text>
+              <text x="275" y="112" font-size="9.5" fill="#7C879A" text-anchor="middle">13-Module suite dashboard</text>
+              <text x="275" y="130" font-size="9.5" fill="#B8863B" text-anchor="middle">State synchronization</text>
+              <text x="275" y="148" font-size="9.5" fill="#B8863B" text-anchor="middle">Role-based Auth (RBAC)</text>
+
+              <line x1="360" y1="85" x2="408" y2="65" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrowAB)" />
+              <line x1="360" y1="135" x2="408" y2="155" stroke="#7C879A" stroke-width="1.2"
+                marker-end="url(#arrowAB)" />
+
+              <!-- AI Communication Lab -->
+              <rect x="410" y="20" width="180" height="70" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+              <text x="500" y="45" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">AI Comm
+                Lab</text>
+              <text x="500" y="62" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Voice Bot + WhatsApp</text>
+              <text x="500" y="76" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Call Intercept / Handoff</text>
+
+              <!-- Field Agent Mobile App Simulator -->
+              <rect x="410" y="130" width="180" height="70" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="500" y="155" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Field Agent
+                App</text>
+              <text x="500" y="172" font-size="9.5" fill="#7C879A" text-anchor="middle">Log Cash / UPI sync</text>
+              <text x="500" y="186" font-size="9.5" fill="#7C879A" text-anchor="middle">Offline caching</text>
+
+              <line x1="590" y1="55" x2="638" y2="85" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrowAB)" />
+              <line x1="590" y1="165" x2="638" y2="135" stroke="#7C879A" stroke-width="1.2"
+                marker-end="url(#arrowAB)" />
+
+              <!-- Unified Recovery Node -->
+              <rect x="640" y="75" width="150" height="70" rx="2" fill="#FFFFFF" stroke="#B8863B" stroke-width="1.4" />
+              <text x="715" y="100" font-size="11" fill="#8C6A2E" text-anchor="middle" font-weight="600">Recovery
+                Core</text>
+              <text x="715" y="117" font-size="9.5" fill="#7C879A" text-anchor="middle">Omnichannel campaign</text>
+              <text x="715" y="130" font-size="9.5" fill="#7C879A" text-anchor="middle">Real-time KPI sync</text>
+
+              <line x1="275" y1="170" x2="275" y2="200" stroke="#DEDBD3" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="275" y1="200" x2="715" y2="200" stroke="#DEDBD3" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="495" y="215" font-size="9.0" fill="#7C879A" text-anchor="middle">Bi-directional state sync
+                updates Command Center in &lt;100ms</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3. EMITRA -->
+        <div class="proj">
+          <div class="proj-head">
+            <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="10" width="16" height="10" rx="1" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>Government client project</div>
+            <div class="kicker">Government · Citizen Services</div>
+            <h3>eMitra Citizen AI Assistant &amp; API Gateway (EMITRA)</h3>
+            <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">Built for Rajasthan Government's
+              eMitra citizen portals. Client code is not shareable — architecture summarized below.</p>
+            <div class="tags">
+              <span class="tag">FastAPI</span><span class="tag">Chrome Ext. MV3</span><span class="tag">OAuth 2.0</span>
+              <span class="tag">AES-256</span><span class="tag">RAG</span><span class="tag">WebSockets</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <ul>
+              <li>Built a secure FastAPI gateway brokering 36 government eMitra APIs, handling OAuth token
+                caching/auto-refresh and AES-256 encrypted payment flows.</li>
+              <li>Developed a Manifest V3 Chrome Extension with a framework-agnostic form-automation engine that fills
+                forms while preserving native state bindings.</li>
+              <li>Built a conversational assistant with LLM intent routing, RAG-grounded FAQ answers, and vision-model
+                OCR extraction from ID documents.</li>
+              <li>Implemented a continuous voice assistant using Web Audio worklets and WebSocket PCM streaming with
+                server-side VAD for real-time barge-in.</li>
+            </ul>
+          </div>
+          <div class="diagram-wrap">
+            <div class="cap">System architecture</div>
+            <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+              <defs>
+                <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                </marker>
+              </defs>
+              <!-- Citizen -->
+              <rect x="10" y="85" width="110" height="56" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="65" y="108" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Citizen</text>
+              <text x="65" y="124" font-size="9.5" fill="#7C879A" text-anchor="middle">Portal form / voice</text>
+
+              <line x1="120" y1="113" x2="168" y2="113" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow2)" />
+
+              <!-- Chrome extension -->
+              <rect x="170" y="55" width="150" height="116" rx="2" fill="#FFFFFF" stroke="#0D6E6E" stroke-width="1.4" />
+              <text x="245" y="80" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">Chrome Ext.
+                (MV3)</text>
+              <text x="245" y="97" font-size="9.5" fill="#7C879A" text-anchor="middle">Form-automation engine</text>
+              <text x="245" y="112" font-size="9.5" fill="#7C879A" text-anchor="middle">Preserves React/Angular</text>
+              <text x="245" y="125" font-size="9.5" fill="#7C879A" text-anchor="middle">state bindings</text>
+              <text x="245" y="143" font-size="9.5" fill="#B8863B" text-anchor="middle">WebSocket PCM stream</text>
+              <text x="245" y="157" font-size="9.5" fill="#B8863B" text-anchor="middle">for voice barge-in</text>
+
+              <line x1="320" y1="90" x2="368" y2="90" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow2)" />
+
+              <!-- FastAPI gateway -->
+              <rect x="370" y="30" width="160" height="140" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+              <text x="450" y="54" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">FastAPI
+                Gateway</text>
+              <text x="450" y="71" font-size="9.5" fill="#3E7A7A" text-anchor="middle">OAuth 2.0 / JWT</text>
+              <text x="450" y="85" font-size="9.5" fill="#3E7A7A" text-anchor="middle">token cache + refresh</text>
+              <text x="450" y="100" font-size="9.5" fill="#3E7A7A" text-anchor="middle">AES-256 payment flow</text>
+              <text x="450" y="115" font-size="9.5" fill="#3E7A7A" text-anchor="middle">LLM intent routing</text>
+              <text x="450" y="130" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Server-side VAD</text>
+              <text x="450" y="145" font-size="9.5" fill="#3E7A7A" text-anchor="middle">RAG retrieval</text>
+              <text x="450" y="160" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Vision OCR (ID docs)</text>
+
+              <line x1="530" y1="70" x2="578" y2="70" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow2)" />
+              <line x1="530" y1="140" x2="578" y2="140" stroke="#7C879A" stroke-width="1.2" marker-end="url(#arrow2)" />
+
+              <!-- eMitra APIs -->
+              <rect x="580" y="40" width="150" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="655" y="63" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">36 eMitra
+                APIs</text>
+              <text x="655" y="80" font-size="9.5" fill="#7C879A" text-anchor="middle">Rajasthan Govt. services</text>
+
+              <!-- RAG / KB -->
+              <rect x="580" y="110" width="150" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+              <text x="655" y="133" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Knowledge
+                Base</text>
+              <text x="655" y="150" font-size="9.5" fill="#7C879A" text-anchor="middle">RAG-grounded FAQs</text>
+
+              <line x1="255" y1="171" x2="255" y2="195" stroke="#DEDBD3" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="255" y1="195" x2="655" y2="195" stroke="#DEDBD3" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="455" y="212" font-size="9" fill="#7C879A" text-anchor="middle">Every payment + auth call
+                encrypted end-to-end across the flow</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="more-projects-title">More Enterprise &amp; Production Projects</h3>
+      <div class="projects-expanded-list">
+        <!-- 4. AI MAIL BOT ITC -->
+        <details class="proj-accordion">
+          <summary>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <span class="mono"
+                style="font-size: 11px; color: var(--teal); letter-spacing: .05em; text-transform: uppercase;">ITC ·
+                Email AI Agent</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600;">ITC AI Customer
+                Complaint Email Bot</span>
+            </div>
+          </summary>
+          <div class="accordion-content">
+            <div class="proj-head">
+              <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="10" rx="1" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>Commercial project</div>
+              <div class="kicker">Automated CX · Email AI Agent</div>
+              <h3>ITC AI Customer Complaint Email Bot (AI MAIL BOT ITC)</h3>
+              <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">Automated customer complaint
+                email handler built for ITC Limited. Reads inbox, drafts replies, and updates the local telemetry
+                dashboard.</p>
+              <div class="tags">
+                <span class="tag">FastAPI</span><span class="tag">Ollama AI</span><span class="tag">Llama 3</span>
+                <span class="tag">IMAP / SMTP</span><span class="tag">SQLite</span><span class="tag">Vanilla CSS
+                  Dashboard</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <ul>
+                <li>Built a background polling engine running on FastAPI that connects to Gmail inbox via secure IMAP
+                  every 60 seconds to fetch unread complaint emails.</li>
+                <li>Integrated Ollama AI locally running the Llama 3 model to classify complaints by product name, issue
+                  category (defect, quality, billing), and urgency level.</li>
+                <li>Configured prompt-guided LLM generations to write contextually personalized customer support replies
+                  with correct product care details, sending them out via SMTP.</li>
+                <li>Developed a premium dark-mode dashboard (app.js + style.css) listing real-time processing
+                  statistics, full email detail models, and manual pipeline simulation tools.</li>
+              </ul>
+            </div>
+            <div class="diagram-wrap">
+              <div class="cap">System architecture</div>
+              <svg viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+                <defs>
+                  <marker id="arrowEB-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                  </marker>
+                </defs>
+                <!-- Customer Complaint Email -->
+                <rect x="10" y="60" width="130" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="75" y="85" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Complaint
+                  Email</text>
+                <text x="75" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Customer Inbox</text>
+
+                <line x1="140" y1="90" x2="188" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEB-acc)" />
+
+                <!-- FastAPI IMAP Poller -->
+                <rect x="190" y="45" width="160" height="90" rx="2" fill="#FFFFFF" stroke="#0D6E6E"
+                  stroke-width="1.4" />
+                <text x="270" y="70" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">FastAPI
+                  Gateway</text>
+                <text x="270" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">IMAP Poller (60s)</text>
+                <text x="270" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Unread classification</text>
+                <text x="270" y="118" font-size="9.5" fill="#B8863B" text-anchor="middle">Auto-refresh UI</text>
+
+                <line x1="350" y1="90" x2="398" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEB-acc)" />
+
+                <!-- Ollama Llama 3 Analyzer -->
+                <rect x="400" y="35" width="170" height="110" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+                <text x="485" y="60" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">Ollama AI
+                  (Llama 3)</text>
+                <text x="485" y="77" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Product matching</text>
+                <text x="485" y="92" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Urgency &amp; Sentiment</text>
+                <text x="485" y="107" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Personalized draft</text>
+                <text x="485" y="125" font-size="9.5" fill="#B8863B" text-anchor="middle">Local GPU execution</text>
+
+                <line x1="570" y1="90" x2="618" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEB-acc)" />
+
+                <!-- Gmail SMTP Sender -->
+                <rect x="620" y="55" width="130" height="70" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="685" y="80" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Gmail
+                  SMTP</text>
+                <text x="685" y="97" font-size="9.5" fill="#7C879A" text-anchor="middle">Secure Dispatch</text>
+                <text x="685" y="112" font-size="9.5" fill="#7C879A" text-anchor="middle">Custom signature</text>
+
+                <line x1="750" y1="90" x2="798" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEB-acc)" />
+
+                <!-- Customer Reply -->
+                <rect x="800" y="60" width="90" height="60" rx="2" fill="#FFFFFF" stroke="#B8863B" stroke-width="1.4" />
+                <text x="845" y="85" font-size="11" fill="#8C6A2E" text-anchor="middle"
+                  font-weight="600">Auto-Reply</text>
+                <text x="845" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Completed</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <!-- 5. RBL GOLD MEN -->
+        <details class="proj-accordion">
+          <summary>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <span class="mono"
+                style="font-size: 11px; color: var(--teal); letter-spacing: .05em; text-transform: uppercase;">RBL Bank
+                · Bot Telemetry</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600;">Gold Loan AI Voice
+                Bot Analytics Dashboard</span>
+            </div>
+          </summary>
+          <div class="accordion-content">
+            <div class="proj-head">
+              <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="10" rx="1" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>Confidential client project</div>
+              <div class="kicker">RBL Bank · Voice Bot Telemetry</div>
+              <h3>Gold Loan AI Voice Bot Analytics Dashboard (RBL GOLD MEN)</h3>
+              <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">Secure, browser-based analytics
+                portal built for RBL Bank to monitor Gold Loan AI Voice Bot call performance logs. Built using
+                lightweight client-side computation.</p>
+              <div class="tags">
+                <span class="tag">HTML5</span><span class="tag">Vanilla CSS (Glassmorphism)</span><span
+                  class="tag">IndexedDB</span>
+                <span class="tag">SheetJS (XLSX)</span><span class="tag">ApexCharts</span><span class="tag">Lucide
+                  Icons</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <ul>
+                <li>Developed client-side Excel parsing integration using SheetJS, allowing admins to upload call
+                  records files (`rbl_gold_data.xlsx`) directly into browser indexed database.</li>
+                <li>Designed and mapped responsive ApexCharts visualization analytics: hourly call volume lines, call
+                  outcome pie distribution, call dispositions, and outbound retry success rates.</li>
+                <li>Built role-based local authentication routing (Admin vs Client) dynamically restricting upload
+                  access, complete with user-profile dashboards.</li>
+                <li>Created interactive slide-out call detail drawers compiling step-by-step phone connection timelines
+                  and AI transcript snippets, and integrated MDN number masking filters for GDPR.</li>
+              </ul>
+            </div>
+            <div class="diagram-wrap">
+              <div class="cap">System architecture</div>
+              <svg viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+                <defs>
+                  <marker id="arrowRL-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                  </marker>
+                </defs>
+                <!-- Call Logs Excel Upload -->
+                <rect x="10" y="60" width="130" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="75" y="85" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Excel Call
+                  Logs</text>
+                <text x="75" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Voice bot dataset</text>
+
+                <line x1="140" y1="90" x2="188" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowRL-acc)" />
+
+                <!-- SheetJS Excel Parser -->
+                <rect x="190" y="45" width="160" height="90" rx="2" fill="#FFFFFF" stroke="#0D6E6E"
+                  stroke-width="1.4" />
+                <text x="270" y="70" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">SheetJS
+                  Parser</text>
+                <text x="270" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Client-side extract</text>
+                <text x="270" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Cell-by-cell mapping</text>
+                <text x="270" y="118" font-size="9.5" fill="#B8863B" text-anchor="middle">Auto data type cast</text>
+
+                <line x1="350" y1="90" x2="398" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowRL-acc)" />
+
+                <!-- IndexedDB local storage -->
+                <rect x="400" y="45" width="170" height="90" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+                <text x="485" y="70" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">IndexedDB
+                  Storage</text>
+                <text x="485" y="87" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Fast local indexes</text>
+                <text x="485" y="102" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Incremental store</text>
+                <text x="485" y="118" font-size="9.5" fill="#B8863B" text-anchor="middle">Zero backend dependency</text>
+
+                <line x1="570" y1="90" x2="618" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowRL-acc)" />
+
+                <!-- ApexCharts Dashboard UI -->
+                <rect x="620" y="45" width="150" height="90" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="695" y="70" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">ApexCharts
+                  Engine</text>
+                <text x="695" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Hourly activity line</text>
+                <text x="695" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Outcome donut</text>
+                <text x="695" y="118" font-size="9.5" fill="#7C879A" text-anchor="middle">Disposition bars</text>
+
+                <line x1="770" y1="90" x2="818" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowRL-acc)" />
+
+                <!-- Call Detail Drawer -->
+                <rect x="820" y="60" width="70" height="60" rx="2" fill="#FFFFFF" stroke="#B8863B" stroke-width="1.4" />
+                <text x="855" y="85" font-size="11" fill="#8C6A2E" text-anchor="middle" font-weight="600">Detail</text>
+                <text x="855" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Drawer</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <!-- 6. TTS PORTAL -->
+        <details class="proj-accordion">
+          <summary>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <span class="mono"
+                style="font-size: 11px; color: var(--teal); letter-spacing: .05em; text-transform: uppercase;">IKONTEL ·
+                Speech Studio</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600;">IKONTEL AI Speech
+                Intelligence Platform</span>
+            </div>
+          </summary>
+          <div class="accordion-content">
+            <div class="proj-head">
+              <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="10" rx="1" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>IKONTEL Product</div>
+              <div class="kicker">AI Speech · Voice Cloning Studio</div>
+              <h3>IKONTEL AI Speech Intelligence Platform (TTS PORTAL)</h3>
+              <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">State-of-the-art speech
+                processing workspace combining high-precision transcription models with real-time GPU voice synthesis
+                and custom voice cloning.</p>
+              <div class="tags">
+                <span class="tag">Whisper Large V3</span><span class="tag">PyAnnote Diarization</span><span
+                  class="tag">Voice Cloning Studio</span>
+                <span class="tag">Web Audio Worklets</span><span class="tag">Apple Design System</span><span
+                  class="tag">FastAPI</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <ul>
+                <li>Designed and implemented a premium Apple-style UX dashboard containing soft-translucency panels,
+                  collapsible navigation menus, and full macOS-style light/dark transitions.</li>
+                <li>Built a Speech Studio hosting dual manual file uploads (with multi-stage signal parsing logs) and
+                  real-time dictation using Web Audio API PCM buffers.</li>
+                <li>Developed custom voice cloning profile setups utilizing short recorded audio samples (5 seconds)
+                  mapped to GPU endpoints to generate synthesized multi-language speech output.</li>
+                <li>Configured a live dynamic loan alert playback pipeline synchronizing voice output streams with
+                  animated Siri-style glow waves and shifting multilingual subtitle blocks.</li>
+              </ul>
+            </div>
+            <div class="diagram-wrap">
+              <div class="cap">System architecture</div>
+              <svg viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+                <defs>
+                  <marker id="arrowTP-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                  </marker>
+                </defs>
+                <!-- Audio Upload / Mic In -->
+                <rect x="10" y="60" width="130" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="75" y="85" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Audio In /
+                  Mic</text>
+                <text x="75" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">PCM wav streams</text>
+
+                <line x1="140" y1="90" x2="188" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowTP-acc)" />
+
+                <!-- Whisper Large V3 & Diarization -->
+                <rect x="190" y="45" width="170" height="90" rx="2" fill="#FFFFFF" stroke="#0D6E6E"
+                  stroke-width="1.4" />
+                <text x="275" y="70" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">Whisper
+                  Pipeline</text>
+                <text x="275" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">GPU transcription</text>
+                <text x="275" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">PyAnnote speaker ID</text>
+                <text x="275" y="118" font-size="9.5" fill="#B8863B" text-anchor="middle">Waveform visualizer</text>
+
+                <line x1="360" y1="90" x2="408" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowTP-acc)" />
+
+                <!-- LLM Insights Engine -->
+                <rect x="410" y="45" width="160" height="90" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+                <text x="490" y="70" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">LLM
+                  Insights</text>
+                <text x="490" y="87" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Meeting summaries</text>
+                <text x="490" y="102" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Sentiment trackers</text>
+                <text x="490" y="118" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Actionable tasks</text>
+
+                <line x1="570" y1="90" x2="618" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowTP-acc)" />
+
+                <!-- Text-to-Speech & Cloned Voice -->
+                <rect x="620" y="45" width="160" height="90" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="700" y="70" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">TTS &amp;
+                  Clone Studio</text>
+                <text x="700" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Custom Voice profiles</text>
+                <text x="700" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">GPU voice synthesis</text>
+                <text x="700" y="118" font-size="7.5" fill="#7C879A" text-anchor="middle">English/Hindi/Tamil...</text>
+
+                <line x1="780" y1="90" x2="828" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowTP-acc)" />
+
+                <!-- Output Synthesized Stream -->
+                <rect x="830" y="60" width="60" height="60" rx="2" fill="#FFFFFF" stroke="#B8863B" stroke-width="1.4" />
+                <text x="860" y="85" font-size="11" fill="#8C6A2E" text-anchor="middle" font-weight="600">Audio</text>
+                <text x="860" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Sync Out</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <!-- 7. EPNI -->
+        <details class="proj-accordion">
+          <summary>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <span class="mono"
+                style="font-size: 11px; color: var(--teal); letter-spacing: .05em; text-transform: uppercase;">BESCOM ·
+                GIS Outages Monitor</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600;">GridConnect Outage
+                Monitoring &amp; Mass Notification Platform</span>
+            </div>
+          </summary>
+          <div class="accordion-content">
+            <div class="proj-head">
+              <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="10" rx="1" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>Government client project</div>
+              <div class="kicker">GIS Mapping · Outage Dispatch</div>
+              <h3>GridConnect Outage Monitoring &amp; Mass Notification Platform (EPNI)</h3>
+              <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">Production-grade GIS monitoring
+                and citizen broadcast notification platform built for state electricity boards to isolate grid failures
+                and map customer complaints in real-time.</p>
+              <div class="tags">
+                <span class="tag">FastAPI Backend</span><span class="tag">React / TypeScript</span><span
+                  class="tag">Postgres / PostGIS</span>
+                <span class="tag">Leaflet GIS Maps</span><span class="tag">WebSockets</span><span class="tag">Async Task
+                  Queue</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <ul>
+                <li>Modeled an hierarchical grid topology (State ➔ Circle ➔ Division ➔ Feeder ➔ Transformer ➔ Customer)
+                  using spatial PostGIS relations to track structural downstream dependencies.</li>
+                <li>Implemented planned and emergency outage broadcast routes, querying downstream citizen registries
+                  recursively to dispatch bulk SMS/WhatsApp notification sequences via celery tasks.</li>
+                <li>Connected a telephony IVR ingestion webhook mapping caller MDNs to active grid nodes, registering
+                  database complaints and pushing live coordinates via WebSockets to control room monitors.</li>
+                <li>Formulated a rolling complaint spatial clustering module (VisitQCEngine) that flags probable
+                  transformer breakdown cards upon receiving &gt;5 calls in a subdivision within 15 minutes.</li>
+              </ul>
+            </div>
+            <div class="diagram-wrap">
+              <div class="cap">System architecture</div>
+              <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+                <defs>
+                  <marker id="arrowEP-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                  </marker>
+                </defs>
+                <!-- Scheduled Outage Admin -->
+                <rect x="10" y="80" width="130" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="75" y="105" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Outage
+                  Creator</text>
+                <text x="75" y="122" font-size="9.5" fill="#7C879A" text-anchor="middle">Admin Outbound</text>
+
+                <line x1="140" y1="110" x2="188" y2="110" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEP-acc)" />
+
+                <!-- PostgreSQL / PostGIS Spatial DB -->
+                <rect x="190" y="50" width="170" height="120" rx="2" fill="#FFFFFF" stroke="#0D6E6E"
+                  stroke-width="1.4" />
+                <text x="275" y="78" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">PostGIS GIS
+                  DB</text>
+                <text x="275" y="95" font-size="9.5" fill="#7C879A" text-anchor="middle">Hierarchical topology</text>
+                <text x="275" y="112" font-size="9.5" fill="#7C879A" text-anchor="middle">Downstream consumer
+                  check</text>
+                <text x="275" y="130" font-size="9.5" fill="#B8863B" text-anchor="middle">Recursive joins</text>
+                <text x="275" y="148" font-size="9.5" fill="#B8863B" text-anchor="middle">Coordinates tracking</text>
+
+                <line x1="360" y1="85" x2="408" y2="65" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEP-acc)" />
+                <line x1="360" y1="135" x2="408" y2="155" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEP-acc)" />
+
+                <!-- Async Task Worker Notification -->
+                <rect x="410" y="20" width="180" height="70" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+                <text x="500" y="45" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">Outbound
+                  Engine</text>
+                <text x="500" y="62" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Queue Notification tasks</text>
+                <text x="500" y="76" font-size="9.5" fill="#3E7A7A" text-anchor="middle">SMS / WhatsApp API bulk</text>
+
+                <!-- IVR / Inbound Call Webhooks -->
+                <rect x="410" y="130" width="180" height="70" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="500" y="155" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Inbound Call
+                  Ingest</text>
+                <text x="500" y="172" font-size="9.5" fill="#7C879A" text-anchor="middle">Citizen phone mapping</text>
+                <text x="500" y="186" font-size="9.5" fill="#7C879A" text-anchor="middle">Match transformer Node</text>
+
+                <line x1="590" y1="55" x2="638" y2="85" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEP-acc)" />
+                <line x1="590" y1="165" x2="638" y2="135" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowEP-acc)" />
+
+                <!-- Live React Leaflet GIS Map -->
+                <rect x="640" y="75" width="150" height="70" rx="2" fill="#FFFFFF" stroke="#B8863B"
+                  stroke-width="1.4" />
+                <text x="715" y="100" font-size="11" fill="#8C6A2E" text-anchor="middle" font-weight="600">React GIS
+                  Map</text>
+                <text x="715" y="117" font-size="9.5" fill="#7C879A" text-anchor="middle">WebSockets updates</text>
+                <text x="715" y="130" font-size="9.5" fill="#7C879A" text-anchor="middle">Spatial clusters &amp;
+                  beacons</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <!-- 8. FIELD AGENT -->
+        <details class="proj-accordion">
+          <summary>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <span class="mono"
+                style="font-size: 11px; color: var(--teal); letter-spacing: .05em; text-transform: uppercase;">Field
+                Operations · Geofencing</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600;">Field Agent Visit
+                Verification &amp; QC System</span>
+            </div>
+          </summary>
+          <div class="accordion-content">
+            <div class="proj-head">
+              <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="10" rx="1" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>Commercial project</div>
+              <div class="kicker">Field Operations · Geofencing Audit</div>
+              <h3>Field Agent Visit Verification &amp; QC System (FIELD AGENT)</h3>
+              <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">A geofencing and audit scoring
+                portal for verifying field collection agent visits, analyzing GPS drift, and checking audio transcript
+                compliance.</p>
+              <div class="tags">
+                <span class="tag">Flask / Python</span><span class="tag">Haversine Geodist</span><span
+                  class="tag">Whisper Transcription</span>
+                <span class="tag">VisitQCEngine</span><span class="tag">SQLite DB</span><span class="tag">HMAC
+                  Webhooks</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <ul>
+                <li>Created a geofence verification algorithm (Haversine formula) that cross-checks agent
+                  check-in/check-out GPS tags against customer address coordinates within 150 meters limit.</li>
+                <li>Implemented a Dwell Time integrity checking module, scoring agent visit credibility based on a
+                  minimum dwell timeline threshold of 60 seconds.</li>
+                <li>Integrated audio upload pipelines with Whisper speech processing models to transcribe and audit
+                  customer-agent conversations directly from the field.</li>
+                <li>Designed a supervisor dashboard displaying spatial check-in audit metrics, audio timelines, and
+                  confidence scores (Verified, Plausible but Incomplete, Needs Review).</li>
+              </ul>
+            </div>
+            <div class="diagram-wrap">
+              <div class="cap">System architecture</div>
+              <svg viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+                <defs>
+                  <marker id="arrowFA-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                  </marker>
+                </defs>
+                <!-- Field Check-in / Out GPS -->
+                <rect x="10" y="60" width="130" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="75" y="85" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Check-in /
+                  Out</text>
+                <text x="75" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Agent GPS tags</text>
+
+                <line x1="140" y1="90" x2="188" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowFA-acc)" />
+
+                <!-- Geofence & Dwell Validation (Haversine) -->
+                <rect x="190" y="45" width="170" height="90" rx="2" fill="#FFFFFF" stroke="#0D6E6E"
+                  stroke-width="1.4" />
+                <text x="275" y="70" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">Geofence
+                  Auditing</text>
+                <text x="275" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Haversine geodist limit</text>
+                <text x="275" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Dwell time validation</text>
+                <text x="275" y="118" font-size="9.5" fill="#B8863B" text-anchor="middle">Check-in vs out
+                  verification</text>
+
+                <line x1="360" y1="90" x2="408" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowFA-acc)" />
+
+                <!-- Voice Recording Capture & Whisper -->
+                <rect x="410" y="45" width="160" height="90" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+                <text x="490" y="70" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">Audio
+                  Ingestion</text>
+                <text x="490" y="87" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Whisper transcription</text>
+                <text x="490" y="102" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Language detect</text>
+                <text x="490" y="118" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Role classifications</text>
+
+                <line x1="570" y1="90" x2="618" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowFA-acc)" />
+
+                <!-- VisitQCEngine score -->
+                <rect x="620" y="45" width="150" height="90" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="695" y="70" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">QC Engine
+                  Audit</text>
+                <text x="695" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Geofence accuracy %</text>
+                <text x="695" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Dwell time integrity</text>
+                <text x="695" y="118" font-size="9.5" fill="#B8863B" text-anchor="middle">Final scoring metric</text>
+
+                <line x1="770" y1="90" x2="818" y2="90" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowFA-acc)" />
+
+                <!-- Database Store -->
+                <rect x="820" y="60" width="70" height="60" rx="2" fill="#FFFFFF" stroke="#B8863B" stroke-width="1.4" />
+                <text x="855" y="85" font-size="11" fill="#8C6A2E" text-anchor="middle" font-weight="600">SQLite</text>
+                <text x="855" y="102" font-size="9.5" fill="#7C879A" text-anchor="middle">Audited</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <!-- 9. ALIVE INDIA -->
+        <details class="proj-accordion">
+          <summary>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <span class="mono"
+                style="font-size: 11px; color: var(--teal); letter-spacing: .05em; text-transform: uppercase;">Alive
+                India · Production Studio</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600;">Alive India Music
+                Studio &amp; Production Portal</span>
+            </div>
+          </summary>
+          <div class="accordion-content">
+            <div class="proj-head">
+              <div class="conf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="10" width="16" height="10" rx="1" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>Commercial project</div>
+              <div class="kicker">Creative Studio · Audio-Visual Label</div>
+              <h3>Alive India Music Studio &amp; Production Portal (ALIVE INDIA)</h3>
+              <p style="font-size:13.5px;color:var(--slate-light);margin-bottom:16px;">Web application and creative
+                service portal for India's premier music production house, state-of-the-art recording label, and artist
+                management agency.</p>
+              <div class="tags">
+                <span class="tag">HTML5 / CSS3</span><span class="tag">JavaScript (ES6+)</span><span class="tag">GSAP
+                  ScrollTrigger</span>
+                <span class="tag">Tailwind CSS</span><span class="tag">Three.js WebGL</span><span class="tag">Web Audio
+                  API</span>
+              </div>
+            </div>
+            <div class="proj-body">
+              <ul>
+                <li>Developed a high-fidelity visual design architecture comprising interactive bento layouts, neon
+                  glowing accents, and elegant custom Google Fonts typography.</li>
+                <li>Configured smooth page transition events and kinetic scroll animations backed by the GSAP
+                  ScrollTrigger module for premium visual feel.</li>
+                <li>Integrated clean visual assets highlighting specialized studio categories: Mix &amp; Mastering
+                  suites, Jingles &amp; Anthems, SFX, Podcasts, and Ad Films.</li>
+                <li>Built a responsive video player integration syncing YouTube and local media streams to catalog
+                  custom music video releases and artist portfolio albums.</li>
+              </ul>
+            </div>
+            <div class="diagram-wrap">
+              <div class="cap">System architecture</div>
+              <svg viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+                <defs>
+                  <marker id="arrowAI-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#7C879A" />
+                  </marker>
+                </defs>
+                <!-- Responsive Front-end Layer -->
+                <rect x="10" y="45" width="140" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="80" y="70" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Tailwind UX
+                  Portal</text>
+                <text x="80" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Responsive viewport</text>
+
+                <line x1="150" y1="75" x2="198" y2="75" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowAI-acc)" />
+
+                <!-- Interaction & Visual Layer -->
+                <rect x="200" y="30" width="160" height="90" rx="2" fill="#FFFFFF" stroke="#0D6E6E"
+                  stroke-width="1.4" />
+                <text x="280" y="55" font-size="11" fill="#0D6E6E" text-anchor="middle" font-weight="600">Effects &amp;
+                  Layout</text>
+                <text x="280" y="72" font-size="9.5" fill="#7C879A" text-anchor="middle">Bento grids structure</text>
+                <text x="280" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">GSAP scroll animations</text>
+                <text x="280" y="103" font-size="9.5" fill="#B8863B" text-anchor="middle">Three.js WebGL effects</text>
+
+                <line x1="360" y1="75" x2="408" y2="75" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowAI-acc)" />
+
+                <!-- Label Services Catalog -->
+                <rect x="410" y="30" width="170" height="90" rx="2" fill="#EAF3F3" stroke="#0D6E6E" />
+                <text x="495" y="55" font-size="11" fill="#095151" text-anchor="middle" font-weight="600">Services
+                  Catalog</text>
+                <text x="495" y="72" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Mix &amp; Mastering
+                  studio</text>
+                <text x="495" y="87" font-size="9.5" fill="#3E7A7A" text-anchor="middle">Jingles &amp; anthems
+                  hub</text>
+                <text x="495" y="103" font-size="9.5" fill="#3E7A7A" text-anchor="middle">VO, SFX &amp; podcasts
+                  module</text>
+
+                <line x1="580" y1="75" x2="628" y2="75" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowAI-acc)" />
+
+                <!-- Audio & Video Releases -->
+                <rect x="630" y="45" width="140" height="60" rx="2" fill="#FFFFFF" stroke="#DEDBD3" />
+                <text x="700" y="70" font-size="11" fill="#16233F" text-anchor="middle" font-weight="600">Visual
+                  Catalog</text>
+                <text x="700" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Music video player</text>
+
+                <line x1="770" y1="75" x2="818" y2="75" stroke="#7C879A" stroke-width="1.2"
+                  marker-end="url(#arrowAI-acc)" />
+
+                <!-- Media Delivery -->
+                <rect x="820" y="45" width="70" height="60" rx="2" fill="#FFFFFF" stroke="#B8863B" stroke-width="1.4" />
+                <text x="855" y="70" font-size="11" fill="#8C6A2E" text-anchor="middle" font-weight="600">CDN Out</text>
+                <text x="855" y="87" font-size="9.5" fill="#7C879A" text-anchor="middle">Audio/Video</text>
+              </svg>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="side-proj">
+        <div>
+          <div class="conf-badge" style="border-color:var(--teal);color:var(--teal);">Live Production Website</div>
+          <h3>Alive India Music Studio &amp; Production Portal</h3>
+          <p>The official live web platform for Alive India Music Group. Implements interactive bento layouts, responsive video player integrations, GSAP scroll transitions, and Web Audio API pipelines to catalog artist releases and studio services.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-shrink:0;align-items:center;">
+          <a class="btn btn-primary" href="https://aliveindia.in/" target="_blank" rel="noopener" style="font-size:13px;padding:11px 18px;">Visit Live Website &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills"
+    style="background:var(--paper-raised);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Skills</h2>
+        <p>The tools I reach for, grouped by what they're for.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <h4>Languages &amp; Frameworks</h4>
+          <ul>
+            <li>Python</li>
+            <li>JavaScript (ES6+)</li>
+            <li>React.js</li>
+            <li>FastAPI</li>
+            <li>Django</li>
+            <li>Tailwind CSS</li>
+          </ul>
+        </div>
+        <div class="skill-cat">
+          <h4>AI / ML &amp; Speech</h4>
+          <ul>
+            <li>LLM Integration (OpenAI, vLLM)</li>
+            <li>RAG</li>
+            <li>Prompt Engineering</li>
+            <li>Speaker Diarization</li>
+            <li>Whisper / VAD</li>
+            <li>Vision-Language OCR</li>
+          </ul>
+        </div>
+        <div class="skill-cat">
+          <h4>Security &amp; Infra</h4>
+          <ul>
+            <li>OAuth 2.0 / JWT</li>
+            <li>AES-256 Encryption</li>
+            <li>REST API Design</li>
+            <li>WebSockets</li>
+            <li>Chrome Ext. (MV3)</li>
+          </ul>
+        </div>
+        <div class="skill-cat">
+          <h4>Data &amp; Tools</h4>
+          <ul>
+            <li>MySQL</li>
+            <li>SQLite</li>
+            <li>SQL</li>
+            <li>AWS Fundamentals</li>
+            <li>Linux</li>
+            <li>Agile / Scrum</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Recognition</div>
+        <h2 style="font-size:26px;margin-bottom:24px;">Achievements &amp; certifications</h2>
+        <div class="card-sm">
+          <h4>Award for Innovation &amp; Impact</h4>
+          <p>Recognized for an AI-driven BPO optimization solution.</p>
+        </div>
+        <div class="card-sm">
+          <h4>JavaScript Certification</h4>
+          <p>Certified proficiency in modern JavaScript.</p>
+        </div>
+        <div class="card-sm">
+          <h4>SQL Proficiency</h4>
+          <p>Certified proficiency in SQL and relational databases.</p>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">Background</div>
+        <h2 style="font-size:26px;margin-bottom:24px;">Education</h2>
+        <div class="card-sm">
+          <h4>B.Tech, Computer Science &amp; Engineering</h4>
+          <p>C.V. Raman Global University, Odisha · 2021 – 2023 · CGPA 7.8/10</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's talk about what you're building.</h2>
+      <p class="lead">Open to full-stack engineering and applied AI roles. The fastest way to reach me is email — I
+        usually
+        reply within a day.</p>
+      <div class="contact-links">
+        <a href="mailto:gurudas99219@gmail.com">gurudas99219@gmail.com</a>
+        <a href="tel:+916370606572">+91 6370606572</a>
+        <a href="https://www.linkedin.com/in/guru-das1/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Gurudass" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Guru Das. Built with care, deployed with intent.</div>
+        <div>Bengaluru, India</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn?.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.textContent = '☰';
+    }));
+
+    // Sticky header shadow on scroll
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    // Active nav link highlighting
+    const sections = ['about', 'experience', 'projects', 'skills', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+    const navA = document.querySelectorAll('.navlinks a');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navA.forEach(a => a.style.color = a.getAttribute('href') === '#' + entry.target.id ? 'var(--ink)' : '');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => navObserver.observe(s));
+
+    // Scroll-reveal for cards and sections
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealTargets = document.querySelectorAll(
+        '.stat-card, .job, .proj, details.proj-accordion, .card-sm, .skill-cat, .side-proj, .sec-head, .about-grid > div'
+      );
+      revealTargets.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      });
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach(el => revealObserver.observe(el));
+    }
+
+    // Animated stat count-up
+    const statNums = document.querySelectorAll('.stat-card .num');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const raw = el.textContent.trim();
+        const match = raw.match(/^(\d+)(.*)$/);
+        if (match) {
+          const target = parseInt(match[1], 10);
+          const suffix = match[2];
+          let cur = 0;
+          const step = Math.max(1, Math.round(target / 30));
+          const tick = () => {
+            cur = Math.min(target, cur + step);
+            el.textContent = cur + suffix;
+            if (cur < target) requestAnimationFrame(tick);
+          };
+          tick();
+        }
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    statNums.forEach(el => countObserver.observe(el));
+  </script>
+
+</body>
+
+</html>
